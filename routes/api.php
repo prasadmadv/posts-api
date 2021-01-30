@@ -24,6 +24,35 @@ Route::prefix('v1')->group(function(){
 	Route::get('/posts', function(){
 		return Post::all();
 	});
-	
-	
+	Route::post('/posts',function(){
+
+		request()->validate([
+			'title'=>'required',
+			'content'=>'required',
+		]);
+
+		return Post::create([
+			'title'=> request('title'),
+			'content'=> request('content'),
+		]);
+	});
+
+	Route::put('/posts/{post}', function(Post $post){
+		request()->validate([
+			'title'=>'required',
+			'content'=>'required',
+		]);
+		$post->update([
+			'title'=> request('title'),
+			'content'=> request('content'),
+		]);
+		return $post;
+
+	});
+
+	Route::delete('/posts/{post}', function(Post $post){
+		$post->delete();
+		return ['message'=>'Successfully deleted!'];
+	});
+
 });
