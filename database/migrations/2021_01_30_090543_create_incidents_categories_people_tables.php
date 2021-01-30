@@ -25,14 +25,15 @@ class CreateIncidentsCategoriesPeopleTables extends Migration
 
         Schema::create('incidents', function (Blueprint $table) {
             $table->id();
-            $table->integer('incident_category_id');
+            $table->foreignId('incident_category_id');
+            //$table->integer('incident_category_id');
             $table->string('location');
             $table->string('title');
             $table->text('comments',500);
             $table->timestamp('incident_date');
             $table->timestamps();
 
-            $table->index('incident_category_id');
+            //$table->index('incident_category_id');
             //$table->foreign('incident_category_id')->references('category_id')->on('incident_categories');
         });
 

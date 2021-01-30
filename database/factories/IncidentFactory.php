@@ -32,8 +32,8 @@ class IncidentFactory extends Factory
             'title' => $this->faker->sentence,
             'comments' => $this->faker->paragraph,
             'incident_date' => Carbon::now()->format("Y-m-d\TH:i:sP"),
-            'created_at' => \Carbon\Carbon::now(),
-            'updated_at' => \Carbon\Carbon::now(),
+            'created_at' => Carbon::now()->format("Y-m-d\TH:i:sP"),
+            'updated_at' => Carbon::now()->format("Y-m-d\TH:i:sP"),
         ];
     }
 }

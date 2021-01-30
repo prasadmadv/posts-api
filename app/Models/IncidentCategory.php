@@ -11,7 +11,7 @@ class IncidentCategory extends Model
 
     protected $fillable = ['title','category_id'];
 
-    public function incidents(){
-    	$this->hasMany(Incident::class);
+    public function incident(){
+    	$this->hasMany(Incident::class,'incident_category_id','category_id');
     }
 }

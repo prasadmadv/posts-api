@@ -10,7 +10,7 @@ class IncidentPeople extends Model
 {
     use HasFactory;
     protected $table='incident_people';
-
+	protected $hidden = ['id','incident_id'];
     protected $fillable = ['incident_id','name','type'];
 
     public function incident(){
