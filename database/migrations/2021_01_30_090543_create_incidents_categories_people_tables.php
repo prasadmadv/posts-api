@@ -33,18 +33,19 @@ class CreateIncidentsCategoriesPeopleTables extends Migration
             $table->timestamps();
 
             $table->index('incident_category_id');
-            $table->foreign('incident_category_id')->references('category_id')->on('incident_categories');
+            //$table->foreign('incident_category_id')->references('category_id')->on('incident_categories');
         });
 
         Schema::create('incident_people', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('incident_id')->unsigned();
+            $table->foreignId('incident_id');
+            //$table->bigInteger('incident_id')->unsigned();
             $table->string('name');
             $table->enum('type',['staff','witness']);
             $table->timestamps();
 
-            $table->index('incident_id');
-            $table->foreign('incident_id')->references('id')->on('incidents');
+            //$table->index('incident_id');
+            //$table->foreign('incident_id')->references('id')->on('incidents');
         });
     }
 

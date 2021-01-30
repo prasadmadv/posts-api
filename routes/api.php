@@ -2,6 +2,7 @@
 
 use App\Models\Post;
 use App\Http\Controllers\API\PostsApiController;
+use App\Http\Controllers\API\IncidentsAPIController;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -34,5 +35,7 @@ Route::prefix('v1')->group(function(){
 
 
 	//Routes for incidents
+	Route::get('/incidents', [IncidentsAPIController::class, 'index']);
+	Route::post('/incidents', [IncidentsAPIController::class, 'store']);
 
 });

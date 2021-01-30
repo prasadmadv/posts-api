@@ -4,14 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Incident;
 
 class IncidentPeople extends Model
 {
     use HasFactory;
+    protected $table='incident_people';
 
     protected $fillable = ['incident_id','name','type'];
 
     public function incident(){
-    	$this->belongsTo(Incident::class);
+    	return $this->belongsTo(Incident::class);
     }
 }
