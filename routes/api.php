@@ -29,7 +29,10 @@ Route::prefix('v1')->group(function(){
 	Route::post('/posts', [PostsApiController::class, 'store']);
 
 	Route::put('/posts/{post}', [PostsApiController::class, 'update']);
-	
+
 	Route::delete('/posts/{post}', [PostsApiController::class, 'destroy']);
+
+
+	//Routes for incidents
 
 });
